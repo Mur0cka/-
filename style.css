@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 43%, #281342 0%, #160d28 38%, #0b0715 100%);
+  color: #fff; font-family: 'Manrope', sans-serif;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .25;
+  background-image: radial-gradient(#fff 0.65px, transparent .65px);
+  background-size: 34px 34px; mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+}
+.aurora { position: fixed; width: 42vw; height: 42vw; border-radius: 50%; filter: blur(95px); opacity: .2; pointer-events: none; animation: drift 12s ease-in-out infinite alternate; }
+.aurora-one { background: #9c45ff; top: -20vw; left: -10vw; }
+.aurora-two { background: #ed4eb7; bottom: -25vw; right: -12vw; animation-delay: -5s; }
+@keyframes drift { to { transform: translate(8vw, 7vh) scale(1.15); } }
+.scene { width: min(100vw, 900px); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 28px 18px 22px; }
+.eyebrow { color: #cbb4e9; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; display: flex; align-items: center; gap: 13px; opacity: 0; animation: fadeUp 1s .3s forwards; }
+.eyebrow span { width: 25px; height: 1px; background: linear-gradient(90deg, transparent, #b889ee); }
+.eyebrow span:last-child { transform: rotate(180deg); }
+.heart-wrap { position: relative; width: min(82vw, 620px); height: min(66vw, 510px); min-height: 300px; margin: 5px 0 -12px; }
+canvas { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+.heart-glow { position: absolute; width: 55%; height: 45%; left: 22.5%; top: 28%; border-radius: 50%; background: #b832ff; filter: blur(85px); opacity: .13; pointer-events: none; }
+.message { text-align: center; opacity: 0; transform: translateY(18px); animation: reveal 1.5s 3.8s cubic-bezier(.2,.8,.2,1) forwards; }
+.tiny-heart { color: #e6a8ff; font-size: 24px; line-height: 1; margin-bottom: 12px; text-shadow: 0 0 20px #dc7aff; }
+h1 { margin: 0; font-family: 'Comfortaa', sans-serif; font-size: clamp(25px, 5vw, 43px); font-weight: 500; letter-spacing: -.055em; color: #fff; text-shadow: 0 0 32px #c46aff55; }
+h1 em { font-style: normal; background: linear-gradient(100deg, #f3c8ff, #d79aff 48%, #ffb6dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.message p { color: #bca9d0; font-size: clamp(11px, 2vw, 13px); letter-spacing: .06em; margin: 15px 0 0; font-weight: 300; }
+.footer { position: absolute; bottom: 25px; color: #79658f; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: 0; animation: fadeUp 1s 4.7s forwards; }
+.footer span { color: #d78cff; margin-left: 5px; }
+@keyframes fadeUp { to { opacity: 1; } }
+@keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+@media (max-height: 650px) {
+  .scene { padding-top: 12px; padding-bottom: 15px; }
+  .heart-wrap { height: min(57vh, 390px); min-height: 230px; }
+  .footer { bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; } }
